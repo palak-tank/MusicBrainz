@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain models and abstractions. No dependencies on ASP.NET Core or HTTP. -->
+</Project>

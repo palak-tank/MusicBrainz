@@ -1,0 +1,44 @@
+# Runs the API and the client together:  docker compose up --build
+# Then open http://localhost:3000
+services:
+  api:
+    build:
+      context: .
+      dockerfile: src/MusicBrainz.Api/Dockerfile
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # MusicBrainz requires a User-Agent that identifies the app and a contact.
+      MusicBrainz__UserAgent: ${MUSICBRAINZ_USER_AGENT:-MusicBrainzChallenge/0.1 ( https://github.com/palak-tank/MusicBrainz- )}
+      # Trust X-Forwarded-For only from the nginx client container (its fixed address below),
+      # so per-client rate limiting sees the real caller's IP address. Do not trust the whole
+      # subnet: requests to a published port can arrive from the Docker bridge gateway, which
+      # is in that subnet, and could then fake X-Forwarded-For.
+      ForwardedHeaders__KnownProxyNetworks__0: 172.28.0.10/32
+    networks:
+      - app
+    # Published on localhost only, for local testing. In production expose the API only
+    # through the proxy.
+    ports:
+      - "127.0.0.1:5080:8080"
+    # No container healthcheck: the slim .NET runtime image has no curl or wget.
+    # In Kubernetes or Azure Container Apps, point probes at /health/live and /health/ready.
+
+  client:
+    build:
+      context: client
+    depends_on:
+      - api
+    networks:
+      app:
+        # Fixed so the API can trust X-Forwarded-For from this container and nothing else.
+        ipv4_address: 172.28.0.10
+    ports:
+      - "3000:8080"
+
+networks:
+  app:
+    # Pinned subnet, so the fixed nginx address above is always valid, whatever
+    # address pools the Docker daemon is configured with.
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24

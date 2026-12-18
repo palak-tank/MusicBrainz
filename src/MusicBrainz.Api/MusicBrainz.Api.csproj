@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <UserSecretsId>musicbrainz-challenge-api</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MusicBrainz.Core\MusicBrainz.Core.csproj" />
+    <ProjectReference Include="..\MusicBrainz.Infrastructure\MusicBrainz.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MusicBrainz.Api/MusicBrainz.Api.csproj" />
+    <Project Path="src/MusicBrainz.Core/MusicBrainz.Core.csproj" />
+    <Project Path="src/MusicBrainz.Infrastructure/MusicBrainz.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MusicBrainz.Api.IntegrationTests/MusicBrainz.Api.IntegrationTests.csproj" />
+    <Project Path="tests/MusicBrainz.UnitTests/MusicBrainz.UnitTests.csproj" />
+  </Folder>
+</Solution>

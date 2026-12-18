@@ -1,0 +1,19 @@
+@host = http://localhost:5080
+
+### Health
+GET {{host}}/health/live
+
+### Search for an artist
+GET {{host}}/api/v1/artists/search?name=Nirvana
+Accept: application/json
+
+### Suggestions while typing (last word is a prefix)
+GET {{host}}/api/v1/artists/suggestions?name=red hot chil
+Accept: application/json
+
+### Validation error (missing name)
+GET {{host}}/api/v1/artists/search
+Accept: application/json
+
+### OpenAPI document (Development only)
+GET {{host}}/openapi/v1.json
